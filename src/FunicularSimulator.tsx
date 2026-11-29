@@ -139,18 +139,23 @@ export default function FunicularSimulator() {
   ] as const)
   const polyline = screen.map(([x, y]) => x.toFixed(2) + ',' + y.toFixed(2)).join(' ')
   const sagY = Math.max(...screen.map(point => point[1]))
-  const angleInset = 28
-  const upperAngleInset = Math.min(86, (rightX - leftX) * 0.26)
-  const leftAngleX = leftX + upperAngleInset
-  const rightAngleX = rightX - upperAngleInset
   const lastSegment = segmentAngles.length - 1
-  // Use the shallower cable edge to keep both labels above the cable on one row.
-  const angleClearanceX = upperAngleInset - 20
-  const upperAngleY = anchorY - 4 + Math.min(
-    22,
-    (screen[1][1] - anchorY) * Math.min(1, angleClearanceX / (screen[1][0] - leftX)),
-    (screen[lastSegment][1] - anchorY) * Math.min(1, angleClearanceX / (rightX - screen[lastSegment][0])),
-  )
+  const supportAngleLabels = (supportX: number, adjacent: readonly [number, number]) => {
+    const dx = adjacent[0] - supportX
+    // Bisect each drawn wedge. The displayed values still use model coordinates.
+    const cableAngle = Math.atan2(adjacent[1] - anchorY, Math.abs(dx))
+    const radius = Math.min(86, (rightX - leftX) * 0.26, Math.max(24, Math.abs(dx) * 0.8))
+    const labelAt = (angle: number) => ({
+      x: supportX + Math.sign(dx) * radius * Math.cos(angle),
+      y: anchorY + radius * Math.sin(angle),
+    })
+    return {
+      horizontal: labelAt(cableAngle / 2),
+      vertical: labelAt((cableAngle + Math.PI / 2) / 2),
+    }
+  }
+  const leftAngleLabels = supportAngleLabels(leftX, screen[1])
+  const rightAngleLabels = supportAngleLabels(rightX, screen[lastSegment])
 
   // Failure is determined by the highest T, not by total vertical weight.
   const breakIndex = broken?.segment ?? -1
@@ -331,7 +336,9 @@ export default function FunicularSimulator() {
             <path d={`M${horizontalTip-outward*7} ${anchorY-4}L${horizontalTip} ${anchorY}L${horizontalTip-outward*7} ${anchorY+4}`}
               fill="none" stroke="#2e6492" strokeWidth="2"
               strokeLinecap="round" strokeLinejoin="round" />
-            <text x={x - outward * angleInset} y={anchorY + 45} textAnchor="middle"
+            <text x={(outward < 0 ? leftAngleLabels : rightAngleLabels).vertical.x}
+              y={(outward < 0 ? leftAngleLabels : rightAngleLabels).vertical.y}
+              textAnchor="middle" dominantBaseline="central"
               fill={labColors.ink} fontSize="13" fontWeight="700"
               stroke="#f5f8fa" strokeWidth="4" paintOrder="stroke">
               {fmt(90 - Math.abs(angle))}°
@@ -341,13 +348,12 @@ export default function FunicularSimulator() {
         {segmentAngles.map((angle, i) => {
           const [fromX, fromY] = screen[i]
           const [toX, toY] = screen[i + 1]
-          const x = i === 0 ? leftAngleX : i === lastSegment ? rightAngleX : (fromX + toX) / 2
+          const x = (fromX + toX) / 2
           const middle = i > 0 && i < lastSegment
           const cableY = (fromY + toY) / 2
-          const nearOuterLabel = Math.min(Math.abs(x - leftAngleX), Math.abs(x - rightAngleX)) < 48
-          const y = middle
-            ? Math.min(cableY - 17, nearOuterLabel ? upperAngleY - 18 : Infinity)
-            : upperAngleY
+          const nearbyLabels = [leftAngleLabels.horizontal, rightAngleLabels.horizontal]
+            .filter(label => Math.abs(x - label.x) < 48)
+          const y = Math.min(cableY - 17, ...nearbyLabels.map(label => label.y - 18))
           const magnitude = fmt(Math.abs(angle))
           const direction = middle && magnitude !== '0.0' ? (angle > 0 ? ' ↑' : ' ↓') : ''
           if (middle) return <g key={i}>
@@ -357,8 +363,9 @@ export default function FunicularSimulator() {
               {magnitude}°{direction}
             </text>
           </g>
-          return <text key={i} x={x} y={y}
-            textAnchor="middle" fill={labColors.ink} fontSize="13" fontWeight="700"
+          const label = (i === 0 ? leftAngleLabels : rightAngleLabels).horizontal
+          return <text key={i} x={label.x} y={label.y}
+            textAnchor="middle" dominantBaseline="central" fill={labColors.ink} fontSize="13" fontWeight="700"
             stroke="#f5f8fa" strokeWidth="4" paintOrder="stroke">
             {magnitude}°
           </text>
