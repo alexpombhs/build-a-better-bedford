@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { supabase } from './supabase'
-import { upcomingMondayLabel } from './meetingSchedule'
+import { upcomingMeetingLabel } from './meetingSchedule'
 import Newsletter from './Newsletter'
 import NewsletterStudio from './NewsletterStudio'
 import AboutPage from './AboutPage'
@@ -166,9 +166,9 @@ const labels: Record<Page, string> = {
 
 function App() {
   const [page, setPage] = useState<Page>(pageFromLocation)
-  const [nextMeetingDate, setNextMeetingDate] = useState(upcomingMondayLabel)
+  const [nextMeetingDate, setNextMeetingDate] = useState(upcomingMeetingLabel)
   useEffect(() => {
-    const refreshMeetingDate = () => setNextMeetingDate(upcomingMondayLabel())
+    const refreshMeetingDate = () => setNextMeetingDate(upcomingMeetingLabel())
     const intervalId = window.setInterval(refreshMeetingDate, 60_000)
     document.addEventListener('visibilitychange', refreshMeetingDate)
     return () => {
