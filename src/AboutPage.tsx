@@ -12,7 +12,7 @@ const team: Detail[] = [
   {label:'Club advisor',value:'Julia Richards'},
 ]
 const meetingDetails = (nextMeetingDate: string): Detail[] => [
-  {label:'When',value:'Mondays, 2:30–3:30 PM'},
+  {label:'When',value:'Every other Thursday, 2:30–3:30 PM'},
   {label:'Where',value:'Guidance Office'},
   {label:'Next meeting',value:nextMeetingDate},
 ]
