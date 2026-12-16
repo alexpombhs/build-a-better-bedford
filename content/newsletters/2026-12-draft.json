@@ -1,0 +1,102 @@
+{
+  "id": "2026-12",
+  "month": "December 2026",
+  "number": "01",
+  "title": "Is a 25 mph Speed Limit Enough?",
+  "description": "Two accidents my family experienced on Route 62 made me interested in how we evaluate road safety and how civil engineers can improve it.",
+  "sections": [
+    {
+      "heading": "Crossing Route 62",
+      "body": "",
+      "media": [],
+      "summary": ""
+    },
+    {
+      "heading": "Another Accident on the Same Road",
+      "body": "",
+      "media": [],
+      "summary": ""
+    },
+    {
+      "heading": "Evaluating Crosswalk Safety",
+      "body": "",
+      "media": [],
+      "summary": ""
+    },
+    {
+      "heading": "Learning from Bedford's Engineers",
+      "body": "",
+      "media": [],
+      "summary": ""
+    }
+  ],
+  "details": [
+    {
+      "body": "<!--bbb-rich--><p>Route 62 connects my neighborhood to the center of Bedford. The speed limit is 25 mph, but part of the road curves over a hill, which makes it difficult for drivers to see some of the crosswalks from a distance.</p><p>When I was a baby, my mom used to take me for walks in a stroller. On our way home one day, she had to cross Route 62 because the sidewalk on our side of the road ended. She waited at the marked crosswalk until a car stopped for her, followed by another car behind it.</p><p>Just as she reached the other side, a pickup truck crashed into the stopped cars, pushing them into the crosswalk. If this had happened a few seconds earlier, we would have been hit. It took my mom months to feel comfortable going for walks again.</p><p>What interests me about this incident from an engineering perspective is that my mom was using the designated crosswalk, and the first two drivers had stopped for her. Despite this, the conditions at the crossing still allowed for a serious accident to occur.</p>",
+      "media": [],
+      "style": "default",
+      "heading": "Crossing Route 62",
+      "summary": "",
+      "placement": "main",
+      "colorTheme": "default"
+    },
+    {
+      "body": "<!--bbb-rich--><p>A few years later, my mom was picking me up from school when we got into another accident on Route 62. It was raining, and traffic was moving at around 5 mph. A car several vehicles ahead of us stopped suddenly, and my mom and the cars in front of us were able to stop in time. However, a pickup truck beside us crashed into our car, pushing us into the car in front.</p><p>In both accidents, there were factors other than the speed limit that affected our safety. The visibility of a crosswalk, the amount of space between cars, the weather, and the ability of drivers to react to changes in traffic can all influence how safe a road is.</p><p>These experiences made me interested in how engineers determine whether a road needs to be improved, particularly if the road already has a relatively low speed limit.</p>",
+      "media": [],
+      "style": "default",
+      "heading": "Another Accident on the Same Road",
+      "summary": "",
+      "placement": "main",
+      "colorTheme": "default"
+    },
+    {
+      "body": "<!--bbb-rich--><p>For my Massachusetts Science and Engineering Fair project, Crosswise, I am exploring whether publicly available traffic data and existing safety research can be used to evaluate and compare crosswalks along Great Road in Bedford.</p><p>There are numerous sources where information about our roads can be found, including traffic studies and crash reports. However, the information is scattered across these sources, which makes it difficult for residents to compare conditions at different crossings. My goal is to develop a scoring system that takes several relevant factors into account, such as vehicle speeds, traffic volume, visibility, and crossing infrastructure.</p><p>One of the biggest challenges in developing this system is determining how much influence each factor should have on the overall score. Two crosswalks with the same speed limit can have very different designs and traffic conditions, which means that evaluating them based on speed alone would not give us a complete understanding of their safety.</p><p>The scores will be experimental, and I will need to evaluate their reliability and limitations. I hope that this research will help residents better understand the factors that affect pedestrian safety and identify crossings that may need further investigation.</p>",
+      "media": [],
+      "style": "default",
+      "heading": "Evaluating Crosswalk Safety",
+      "summary": "",
+      "placement": "main",
+      "colorTheme": "default"
+    },
+    {
+      "heading": "Learning from Bedford's Engineers",
+      "body": "<!--bbb-rich--><p>This month, I had the opportunity to meet with John McClain, a member of Bedford's Transportation Advisory Committee, as well as Kristin Dowdy from the Department of Public Works and Mike Sprague, our Town Engineer.</p><p>In my conversation with John, we discussed several transportation projects in Bedford, including the speed cushions on Hemlock Lane and the upcoming changes to the Willson Park intersection. I had noticed or heard about some of these changes in my daily life, but I hadn't known much about the process behind them. It was particularly interesting to learn how residents' concerns can eventually lead to changes in the design of our roads.</p><p>My meeting with Kristin and Mike was another opportunity to learn about civil engineering at the town level. As someone who is interested in pursuing civil engineering, I think it is important to understand not only how infrastructure is designed, but also how decisions about local infrastructure are made.</p><p>One of my goals for Build a Better Bedford is to give other students opportunities to learn from people working in these fields. Through our club's interviews and podcast, I hope we can learn more about the engineering projects in our community and the different ways in which students can get involved.</p>",
+      "media": [],
+      "style": "default",
+      "summary": "",
+      "placement": "main",
+      "colorTheme": "default"
+    },
+    {
+      "body": "<!--bbb-rich--><p>Winter introduces several additional challenges for civil engineers. Bridges and buildings have to be designed to withstand snow loads, while roads and sidewalks need to be maintained so that they can continue to be used safely. The freezing and thawing of water can also contribute to the deterioration of pavement.</p>",
+      "media": [],
+      "style": "winter",
+      "heading": "Civil Engineering in the Winter",
+      "summary": "",
+      "placement": "sidebar",
+      "colorTheme": "blue"
+    },
+    {
+      "body": "<!--bbb-rich--><p>A pedestrian hybrid beacon (PHB) is a type of traffic signal designed to help pedestrians cross a road. It remains dark until a pedestrian activates it, after which it uses yellow and red signals to indicate when drivers should slow down and stop.</p><p>I learned more about pedestrian crossing signals through the research of Angelina Caggiano, a transportation engineering PhD student at UMass Amherst. Her work examines how drivers understand and respond to these signals, which is important because the effectiveness of a crossing also depends on whether drivers understand what they are supposed to do.</p><p>A PHB is different from a rectangular rapid-flashing beacon (RRFB), which uses flashing yellow lights to alert drivers to pedestrians.</p><p><a href=\"https://www.umass.edu/graduate/stories/crossroads-transportation-engineering\">Read more about Caggiano's research at UMass Amherst.</a></p><p><span contenteditable=\"false\" data-media-id=\"a007ef5d-d25c-441e-a253-3d03846d63ed\" role=\"button\" tabindex=\"0\" aria-label=\"Edit media\">▣ Media · Edit</span></p>",
+      "media": [
+        {
+          "id": "a007ef5d-d25c-441e-a253-3d03846d63ed",
+          "alt": "PHB Guide.jpeg",
+          "type": "image",
+          "align": "left",
+          "caption": "",
+          "storagePath": "2026-08/8588bedb-ba90-4cc6-b503-47edb8673fe9-PHB-Guide.jpeg",
+          "widthPercent": 100
+        }
+      ],
+      "style": "did-you-know",
+      "heading": "Pedestrian Hybrid Beacons",
+      "summary": "",
+      "placement": "sidebar",
+      "colorTheme": "blue"
+    }
+  ],
+  "footer": "",
+  "status": "draft",
+  "published_at": null
+}
