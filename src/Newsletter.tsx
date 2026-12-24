@@ -2,6 +2,7 @@ import CircularProgress from '@mui/material/CircularProgress'
 import { UiButton, UiText } from './components/atoms/MuiPrimitives'
 import NewsletterVideoPlayer from './components/molecules/NewsletterVideoPlayer'
 import NewsletterSidebarSection from './components/molecules/NewsletterSidebarSection'
+import NewsletterSidebarQuote from './components/atoms/NewsletterSidebarQuote'
 import NewsletterRailHeading from './components/atoms/NewsletterRailHeading'
 import { createElement, useEffect, useRef, useState } from 'react'
 import type { ReactNode, CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
@@ -321,7 +322,7 @@ export type NewsletterLayout = 'article' | 'feature'
 
 // Rich content uses a small safe markup subset. Media tokens resolve to the
 // issue's own uploaded assets and can appear between paragraphs.
-function NewsletterRichBody({body,media=[],onResizeMedia,onUpdateMedia,onMoveMedia,editorPreview=false}:{body:string;media?:NewsletterMedia[];onResizeMedia?:(id:string,width:number)=>void;onUpdateMedia?:(id:string,patch:Partial<NewsletterMedia>)=>void;onMoveMedia?:(id:string,x:number,y:number)=>void;editorPreview?:boolean}){
+function NewsletterRichBody({body,media=[],onResizeMedia,onUpdateMedia,onMoveMedia,editorPreview=false,seasonalQuotes=false}:{body:string;media?:NewsletterMedia[];onResizeMedia?:(id:string,width:number)=>void;onUpdateMedia?:(id:string,patch:Partial<NewsletterMedia>)=>void;onMoveMedia?:(id:string,x:number,y:number)=>void;editorPreview?:boolean;seasonalQuotes?:boolean}){
   const safe=sanitizedNewsletterHtml(newsletterBodyHtml(body))
   const dom=new DOMParser().parseFromString(safe,'text/html')
   let index=0
@@ -358,7 +359,11 @@ function NewsletterRichBody({body,media=[],onResizeMedia,onUpdateMedia,onMoveMed
     const getPhoto=(n:Node)=>{if(n.nodeType!==1)return undefined;const el=n as Element;if(el.classList.contains('newsletter-photo-row'))return undefined;const id=el.getAttribute('data-media-id')??el.querySelector('[data-media-id]')?.getAttribute('data-media-id');return media.find(m=>m.id===id&&m.type==='image')}
     const first=getPhoto(nodes[i]),second=i+1<nodes.length?getPhoto(nodes[i+1]):undefined
     if(first&&second){renderNodes.push(<div className="newsletter-photo-row" key={'photos-'+i} data-drop-index={i}>{[first,second].map(m=><NewsletterMediaView key={m.id} media={m} onResize={onResizeMedia} onUpdate={onUpdateMedia} onMove={onMoveMedia?(id,x,y)=>onMoveMedia(id,x,y):undefined}/>)}</div>);i++;continue}
-    renderNodes.push(<div className="newsletter-story-block" data-drop-index={i} key={'node-'+i}>{convert(nodes[i])}</div>)
+    const node=nodes[i]
+    if(seasonalQuotes && node.nodeType===1 && (node as Element).tagName==='P' && (node as Element).querySelector('strong') && !(node as Element).querySelector('[data-media-id]')){
+      renderNodes.push(<NewsletterSidebarQuote key={'quote-'+i}>{Array.from(node.childNodes).map(convert)}</NewsletterSidebarQuote>);continue
+    }
+    renderNodes.push(<div className="newsletter-story-block" data-drop-index={i} key={'node-'+i}>{convert(node)}</div>)
   }
   return <div className="newsletter-article-copy newsletter-rich-copy newsletter-rich-media-layout"
     >
@@ -485,11 +490,13 @@ export function IssueView({ issue, layout = 'article', editorPreview = false, on
                 ornament={halloween ? <HalloweenTruss /> : thanksgiving ? <ThanksgivingHorn /> : winter ? <WinterSnowman /> : undefined}>
                 {isNewsletterRichBody(section.body)
                   ? thanksgiving || winter
-                    ? <div className="newsletter-halloween-copy newsletter-thanksgiving-copy"><NewsletterRichBody body={section.body} media={section.media} onResizeMedia={onResizeMedia} editorPreview={editorPreview} /></div>
+                    ? <div className="newsletter-halloween-copy newsletter-thanksgiving-copy"><NewsletterRichBody body={section.body} media={section.media} onResizeMedia={onResizeMedia} editorPreview={editorPreview} seasonalQuotes /></div>
                     : <NewsletterRichBody body={section.body} media={section.media} onResizeMedia={onResizeMedia} editorPreview={editorPreview} />
                   : halloween
                     ? <div className="newsletter-halloween-copy">{section.body.split(/\n\s*\n/).filter(Boolean).map((paragraph, paragraphIndex) =>
-                      <p className={/^(Why |Because )/i.test(paragraph.trim()) ? 'newsletter-halloween-joke' : undefined} key={paragraphIndex}>{paragraph}</p>
+                      /^(Why |Because )/i.test(paragraph.trim())
+                        ? <NewsletterSidebarQuote key={paragraphIndex}>{paragraph}</NewsletterSidebarQuote>
+                        : <p key={paragraphIndex}>{paragraph}</p>
                     )}</div>
                   : <UiText component="p" variant="body2">{section.body}</UiText>}
                 {!isNewsletterRichBody(section.body) && (section.media ?? []).map(item => <NewsletterMediaView key={item.id} media={item} />)}
