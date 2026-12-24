@@ -1010,12 +1010,12 @@
 }
 /* Alignment is a property of the reusable media item, not of the article.
    Text flows around the asset at the chosen insertion point. */
-.newsletter-page .newsletter-expand-panel .newsletter-rich-media-layout .newsletter-media.newsletter-media-aligned-right {
+.newsletter-page .newsletter-expand-panel .newsletter-rich-media-layout .newsletter-media.newsletter-media-aligned-right:not(.newsletter-media-full-width) {
   float:right;
   clear:right;
   margin:4px 0 16px 20px!important;
 }
-.newsletter-page .newsletter-expand-panel .newsletter-rich-media-layout .newsletter-media.newsletter-media-aligned-left {
+.newsletter-page .newsletter-expand-panel .newsletter-rich-media-layout .newsletter-media.newsletter-media-aligned-left:not(.newsletter-media-full-width) {
   float:left;
   clear:left;
   margin:4px 20px 16px 0!important;
