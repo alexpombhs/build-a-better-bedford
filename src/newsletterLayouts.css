@@ -436,7 +436,7 @@
 }
 .newsletter-page .newsletter-halloween-copy .newsletter-halloween-joke {
   padding:11px 12px;
-  border-left:3px solid #d89c54;
+  border-left:3px solid var(--newsletter-feature-quote-accent,#d89c54);
   border-radius:0 8px 8px 0;
   background:rgba(255,255,255,.78);
   color:#513d2b;
@@ -757,24 +757,28 @@
   --newsletter-feature-line:#d4e6d5;
   --newsletter-feature-ink:#2f6245;
   --newsletter-feature-muted:#4c755b;
+  --newsletter-feature-quote-accent:#79a78a;
 }
 .newsletter-page .newsletter-color-blue {
   --newsletter-feature-bg:#eff6fa;
   --newsletter-feature-line:#d1e3ee;
   --newsletter-feature-ink:#2a5a78;
   --newsletter-feature-muted:#55768c;
+  --newsletter-feature-quote-accent:#7397ad;
 }
 .newsletter-page .newsletter-color-amber {
   --newsletter-feature-bg:#fff6e9;
   --newsletter-feature-line:#efdcbc;
   --newsletter-feature-ink:#845b2a;
   --newsletter-feature-muted:#946f43;
+  --newsletter-feature-quote-accent:#d89c54;
 }
 .newsletter-page .newsletter-color-lavender {
   --newsletter-feature-bg:#f6f2fc;
   --newsletter-feature-line:#e2d8f0;
   --newsletter-feature-ink:#655083;
   --newsletter-feature-muted:#79688f;
+  --newsletter-feature-quote-accent:#9e88bc;
 }
 .newsletter-page .newsletter-section-style-club-corner,
 .newsletter-page .newsletter-section-style-did-you-know {
@@ -1121,7 +1125,7 @@
 }
 .newsletter-page .newsletter-halloween-copy .newsletter-sidebar-quote strong {
   color:inherit;
-  font-weight:inherit;
+  font-weight:600;
 }
 /* The introduction is an explicit, editable block rather than the first
    paragraph. This keeps BOTH joke paragraphs styled as joke cards even if a
